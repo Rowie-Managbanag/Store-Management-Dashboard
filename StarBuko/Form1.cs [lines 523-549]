@@ -1,0 +1,27 @@
+private void OpenAllOrdersReport()
+{
+    try
+    {
+        var reportForm = new AllOrdersReportForm(_productRepository, 
+            GetUserRepository(), _transactionRepository);
+        reportForm.ShowDialog();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show($"Error opening report: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+}
+
+public void PrintTransactionReceipt(int transactionId)
+{
+    try
+    {
+        var receiptForm = new TransactionReceiptForm(transactionId, _transactionRepository, 
+            GetUserRepository(), _productRepository);
+        receiptForm.ShowDialog();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show($"Error printing receipt: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+}

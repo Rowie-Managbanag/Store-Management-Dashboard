@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource1">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="ReceiptItems">
+      <Query Language="xml">
+        <DataSetName>ReceiptItems</DataSetName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="TransactionId">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="TransactionDate">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="CashierName">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="ProductName">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="Size">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="Quantity">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="UnitPrice">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="TotalPrice">
+          <DataType>String</DataType>
+        </Field>
+        <Field Name="TotalAmount">
+          <DataType>String</DataType>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="Title">
+            <CanGrow>false</CanGrow>
+            <Left>0.25in</Left>
+            <Top>0.25in</Top>
+            <Width>3.5in</Width>
+            <Height>0.375in</Height>
+            <Value>TRANSACTION RECEIPT</Value>
+            <Style>
+              <FontSize>16pt</FontSize>
+              <FontWeight>Bold</FontWeight>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IdLabel">
+            <CanGrow>true</CanGrow>
+            <Left>0.25in</Left>
+            <Top>0.75in</Top>
+            <Width>3.5in</Width>
+            <Height>0.25in</Height>
+            <Value>=Concatenate("ID: ", First(Fields!TransactionId.Value))</Value>
+            <Style>
+              <FontSize>10pt</FontSize>
+            </Style>
+          </Textbox>
+          <Textbox Name="DateLabel">
+            <CanGrow>true</CanGrow>
+            <Left>0.25in</Left>
+            <Top>1in</Top>
+            <Width>3.5in</Width>
+            <Height>0.25in</Height>
+            <Value>=Concatenate("Date: ", First(Fields!TransactionDate.Value))</Value>
+            <Style>
+              <FontSize>10pt</FontSize>
+            </Style>
+          </Textbox>
+          <Textbox Name="CashierLabel">
+            <CanGrow>true</CanGrow>
+            <Left>0.25in</Left>
+            <Top>1.25in</Top>
+            <Width>3.5in</Width>
+            <Height>0.25in</Height>
+            <Value>=Concatenate("Cashier: ", First(Fields!CashierName.Value))</Value>
+            <Style>
+              <FontSize>10pt</FontSize>
+            </Style>
+          </Textbox>
+          <Tablix Name="Tablix1">
+            <TablixBody>
+              <TablixRowHierarchy>
+                <TablixMembers>
+                  <TablixMember>
+                    <KeepWithGroup>After</KeepWithGroup>
+                  </TablixMember>
+                  <TablixMember>
+                    <Group Name="details_group" />
+                  </TablixMember>
+                </TablixMembers>
+              </TablixRowHierarchy>
+              <TablixColumnHierarchy>
+                <TablixMembers>
+                  <TablixMember />
+                  <TablixMember />
+                  <TablixMember />
+                  <TablixMember />
+                  <TablixMember />
+                </TablixMembers>
+              </TablixColumnHierarchy>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="textbox1">
+                      <CanGrow>true</CanGrow>
+                      <Value>Product</Value>
+                      <Style>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontWeight>Bold</FontWeight>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="textbox2">
+                      <CanGrow>true</CanGrow>
+                      <Value>Size</Value>
+                      <Style>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontWeight>Bold</FontWeight>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="textbox3">
+                      <CanGrow>true</CanGrow>
+                      <Value>Qty</Value>
+                      <Style>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontWeight>Bold</FontWeight>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="textbox4">
+                      <CanGrow>true</CanGrow>
+                      <Value>Price</Value>
+                      <Style>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontWeight>Bold</FontWeight>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="textbox5">
+                      <CanGrow>true</CanGrow>
+                      <Value>Total</Value>
+                      <Style>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontWeight>Bold</FontWeight>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="ProductName">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!ProductName.Value</Value>
+                      <Style>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Size">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!Size.Value</Value>
+                      <Style>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Quantity">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!Quantity.Value</Value>
+                      <Style>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="UnitPrice">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!UnitPrice.Value</Value>
+                      <Style>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="TotalPrice">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!TotalPrice.Value</Value>
+                      <Style>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Width>1in</Width>
+                </TablixMember>
+                <TablixMember>
+                  <Width>0.6in</Width>
+                </TablixMember>
+                <TablixMember>
+                  <Width>0.4in</Width>
+                </TablixMember>
+                <TablixMember>
+                  <Width>0.7in</Width>
+                </TablixMember>
+                <TablixMember>
+                  <Width>0.7in</Width>
+                </TablixMember>
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Height>0.3in</Height>
+                </TablixMember>
+                <TablixMember>
+                  <Height>0.3in</Height>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>ReceiptItems</DataSetName>
+            <Top>1.75in</Top>
+            <Left>0.25in</Left>
+            <Height>0.6in</Height>
+            <Width>4in</Width>
+          </Tablix>
+          <Textbox Name="TotalAmountLabel">
+            <CanGrow>true</CanGrow>
+            <Left>0.25in</Left>
+            <Top>3in</Top>
+            <Width>3.5in</Width>
+            <Height>0.3in</Height>
+            <Value>=Concatenate("TOTAL: ", First(Fields!TotalAmount.Value))</Value>
+            <Style>
+              <FontSize>12pt</FontSize>
+              <FontWeight>Bold</FontWeight>
+              <TextAlign>Right</TextAlign>
+            </Style>
+          </Textbox>
+        </ReportItems>
+      </Body>
+      <Width>4.5in</Width>
+      <Page>
+        <PageHeight>11in</PageHeight>
+        <PageWidth>8.5in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.5in</TopMargin>
+        <BottomMargin>0.5in</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>
